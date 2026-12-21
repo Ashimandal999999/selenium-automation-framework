@@ -43,5 +43,8 @@ public class InventoryPage {
     }
     public void clickShoppingCart() {
         WaitUtils.clickElement(driver, shoppingCartLink);
+
+        WaitUtils.waitForElement(
+                driver, By.className("cart_list"));
     }
 }
