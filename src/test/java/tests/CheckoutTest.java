@@ -59,9 +59,7 @@ public class CheckoutTest extends BaseTest {
 
         // Verify order completion
         Assert.assertEquals(
-                driver.findElement(
-                        org.openqa.selenium.By.className("complete-header")
-                ).getText(),
+                overview.getCompleteHeader(),
                 "Thank you for your order!"
         );
 

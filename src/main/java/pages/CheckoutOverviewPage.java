@@ -9,9 +9,12 @@ public class CheckoutOverviewPage {
 
     WebDriver driver;
 
-    By overviewTitle = By.className("title");
+    By overviewTitle = By.xpath("//span[text()='Checkout: Overview']");
     By finishButton = By.id("finish");
     By summaryTotal = By.className("summary_total_label");
+
+    // Order completion message
+    By completeHeader = By.className("complete-header");
 
     public CheckoutOverviewPage(WebDriver driver) {
         this.driver = driver;
@@ -27,5 +30,9 @@ public class CheckoutOverviewPage {
 
     public void clickFinish() {
         WaitUtils.clickElement(driver, finishButton);
+    }
+
+    public String getCompleteHeader() {
+        return WaitUtils.waitForElement(driver, completeHeader).getText();
     }
 }
